@@ -155,6 +155,10 @@ int main(int argc, char **argv) {
                 size_t prefix_size;
                 uint16_t framed_output_size;
                 uint16_t compressed_size;
+                if (stored_size < 2 || !output_size) {
+                    status = 1;
+                    break;
+                }
                 if (stored[0] == 0xFF) {
                     if (stored_size < 5) {
                         status = 1;
@@ -180,17 +184,17 @@ int main(int argc, char **argv) {
                 }
 
                 unsigned char *decoded = malloc(output_size);
-                struct lzx_state *lzx = lzx_init(17);
+                struct LZXstate *lzx = LZXinit(17);
                 if (!decoded || !lzx) {
                     free(decoded);
                     if (lzx)
-                        lzx_teardown(lzx);
+                        LZXteardown(lzx);
                     status = 1;
                     break;
                 }
-                const int result = lzx_decompress(
-                    lzx, stored + prefix_size, decoded, compressed_size, output_size);
-                lzx_teardown(lzx);
+                const int result = LZXdecompress(
+                    lzx, (unsigned char *)(stored + prefix_size), decoded, compressed_size, output_size);
+                LZXteardown(lzx);
                 if (result != DECR_OK) {
                     fprintf(stderr,
                             "LZX error %d in wrapper %u chunk %u\n",

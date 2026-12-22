@@ -10,3 +10,7 @@ cache/
 *.xma
 *.bao
 codex.tmp
+
+# Local inputs and build outputs
+/bin/ac1_x360_raw_decode.exe
+/bin/*.obj
