@@ -1,5 +1,7 @@
 # Assassin's Creed – česká lokalizace a dabing pro Xbox 360
 
+> Před prvním použitím spusťte build_decoder.cmd podle [návodu](TOOLS.md). QuickBMS je součástí repozitáře. Herní soubory a XMA nástroj dodejte samostatně.
+
 Port českého textu, českého uživatelského rozhraní a českého dabingu z PC
 verze původního **Assassin's Creed** do verze pro Xbox 360.
 
